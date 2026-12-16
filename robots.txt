@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://ltc707805-cmyk.github.io/kamal-yojana-portal/sitemap.xml
