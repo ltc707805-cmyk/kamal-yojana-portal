@@ -253,7 +253,7 @@ footer .en{color:#a9c4b4}
 <div class="field"><label>अवधि / Tenure (months) <input type="number" id="tn" min="6" max="120" step="1"></label><input type="range" id="tr" min="6" max="120" step="1" value="60"></div>
 </div>
 <div class="out" aria-live="polite">
-<div>मासिक EMI / Monthly EMI</div><div class="big" id="emi">₹0</div>
+<div>मासिक EMI / Monthly EMI</div><div class="big" id="emiOut">₹0</div>
 <div class="r"><span>कुल ब्याज / Total interest</span><b id="ti">₹0</b></div>
 <div class="r"><span>कुल भुगतान / Total payment</span><b id="tp">₹0</b></div>
 <div class="r"><span>मूलधन / Principal</span><b id="pp">₹0</b></div>
@@ -337,7 +337,7 @@ function inr(x){return '₹'+Math.round(x).toLocaleString('en-IN')}
 function calc(){
  var P=+pn.value||0,R=+rn.value||0,N=Math.max(1,+tn.value||1),i=R/1200,e;
  e=i===0?P/N:P*i*Math.pow(1+i,N)/(Math.pow(1+i,N)-1);
- $('emi').textContent=inr(e);$('tp').textContent=inr(e*N);$('ti').textContent=inr(e*N-P);$('pp').textContent=inr(P)}
+ $('emiOut').textContent=inr(e);$('tp').textContent=inr(e*N);$('ti').textContent=inr(e*N-P);$('pp').textContent=inr(P)}
 function link(rg,nm){rg.oninput=function(){nm.value=rg.value;calc()};nm.oninput=function(){rg.value=nm.value;calc()}}
 pn.value=pr.value;rn.value=rr.value;tn.value=tr.value;
 link(pr,pn);link(rr,rn);link(tr,tn);calc();
