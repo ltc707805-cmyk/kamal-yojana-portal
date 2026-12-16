@@ -39,8 +39,8 @@ a{color:var(--b)}
 .wrap{max-width:1100px;margin:auto;padding:0 16px}
 .hi{display:block;font-weight:600}.en{display:block;color:var(--mu);font-size:.92em}
 body.l-hi .en{display:none}body.l-en .hi{display:none}
-body.l-en .en{color:inherit;font-size:1em}
-.tick{background:var(--o);color:#fff;overflow:hidden;white-space:nowrap;font-size:.9rem;padding:6px 0}
+body.l-en .en{color:inherit;font-size:1em}body.l-en .hero .chip .en{color:inherit}
+.tick{background:var(--o);color:var(--tx);overflow:hidden;white-space:nowrap;font-size:.9rem;padding:6px 0}
 .tick div{display:inline-block;padding-left:100%;animation:mv 38s linear infinite}
 .tick:hover div{animation-play-state:paused}
 @keyframes mv{to{transform:translateX(-100%)}}
@@ -59,14 +59,14 @@ nav{position:absolute;left:0;right:0;top:60px;background:#fff;box-shadow:0 8px 1
 nav.open{display:block}nav ul{flex-direction:column;padding:8px 16px}}
 .hero{background:linear-gradient(135deg,var(--g2),var(--g) 60%,var(--b));color:#fff;padding:54px 0 64px;text-align:center}
 .hero h1{font-size:clamp(1.7rem,5vw,2.8rem);line-height:1.25;margin:10px 0}
-.hero .en{color:#dff3e6}
+.hero .en{color:#dff3e6}.hero .chip .en{color:var(--mu)}
 .badge{display:inline-block;background:#fff2;border:1px solid #fff5;border-radius:99px;padding:4px 14px;font-size:.85rem}
 .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:30px 0 24px}
 .chip{background:#fff;color:var(--tx);border-radius:var(--r);padding:16px;box-shadow:0 6px 18px #0003}
 .chip b{display:block;font-size:1.7rem;color:var(--g)}
-.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 20px;font-size:1rem;background:var(--o);color:#fff;transition:.2s}
+.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 20px;font-size:1rem;background:var(--o);color:var(--tx);transition:.2s}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
-.btn.g{background:var(--g)}.btn.b{background:var(--b)}.btn.w{background:#25d366}.btn.ol{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn.g{background:var(--g);color:#fff}.btn.b{background:var(--b);color:#fff}.btn.w{background:#25d366}.btn.ol{background:#fff;color:var(--g);border:2px solid var(--g)}
 .warn{background:#fff7e6;border-left:5px solid var(--o);padding:12px 16px;border-radius:8px;margin:16px 0;font-size:.95rem}
 .notice{background:#fff;color:var(--tx);border-radius:10px;padding:10px 14px;margin-top:18px;font-size:.9rem;text-align:left}
 section{padding:46px 0}section:nth-of-type(even){background:var(--bg)}
@@ -89,10 +89,12 @@ ul.doc{list-style:none}ul.doc li{background:#fff;margin-bottom:10px;padding:12px
 ul.doc li:before{content:"✔";position:absolute;left:14px;color:var(--g);font-weight:800}
 .q{margin-bottom:14px;background:#fff;padding:14px;border-radius:12px;box-shadow:0 2px 8px #0001}
 .q p{font-weight:700;margin-bottom:8px}
+.q fieldset{border:0;min-width:0}.q legend{font-weight:700;padding:0 0 8px}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
-.opts label{border:2px solid #cfe0d5;border-radius:10px;padding:7px 14px;cursor:pointer;font-weight:600}
-.opts input{display:none}.opts input:checked+span{color:var(--g)}
+.opts label{position:relative;border:2px solid #729080;border-radius:10px;padding:7px 14px;cursor:pointer;font-weight:600}
+.opts input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}.opts input:checked+span{color:var(--g)}
 .opts label:has(input:checked){border-color:var(--g);background:#e8f6ed}
+.opts label:has(input:focus-visible){outline:3px solid var(--b);outline-offset:2px}
 .res{margin-top:16px;padding:16px;border-radius:12px;display:none;font-weight:600}
 .res.show{display:block;animation:fd .4s}
 .res.y{background:#d9f3e2;border:2px solid var(--g)}.res.n{background:#fde4e1;border:2px solid #c0392b}.res.m{background:#fff2d8;border:2px solid var(--o)}
@@ -100,13 +102,13 @@ ul.doc li:before{content:"✔";position:absolute;left:14px;color:var(--g);font-w
 .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .field{margin-bottom:16px}.field label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
 input[type=range]{width:100%;accent-color:var(--g)}
-input[type=number]{width:110px;padding:5px 8px;border:2px solid #cfe0d5;border-radius:8px;font-size:1rem}
+input[type=number]{width:110px;padding:5px 8px;border:2px solid #729080;border-radius:8px;font-size:1rem}
 .out{background:linear-gradient(135deg,var(--g),var(--b));color:#fff;border-radius:var(--r);padding:22px}
 .out .big{font-size:2rem;font-weight:800;margin:4px 0 14px}
 .out div.r{display:flex;justify-content:space-between;border-top:1px solid #fff4;padding:8px 0}
 .faq details{background:#fff;border-radius:12px;margin-bottom:10px;box-shadow:0 2px 8px #0001;overflow:hidden}
 .faq summary{padding:14px 16px;cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
-.faq summary::after{content:"+";color:var(--o);font-size:1.4rem;line-height:1}
+.faq summary::after{content:"+";color:#b85c00;font-size:1.4rem;line-height:1}
 .faq details[open] summary::after{content:"–"}
 .faq details>div{padding:0 16px 14px;animation:fd .3s}
 .share{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -114,7 +116,7 @@ footer{background:#0d2a1c;color:#cfe3d6;padding:34px 0 20px;font-size:.92rem}
 footer a{color:#ffc27a}footer h3{color:#fff;margin-bottom:8px}
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
 footer .en{color:#a9c4b4}
-#top{position:fixed;right:16px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--o);color:#fff;font-size:1.4rem;cursor:pointer;display:none;box-shadow:0 4px 14px #0004;z-index:40}
+#top{position:fixed;right:16px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--o);color:var(--tx);font-size:1.4rem;cursor:pointer;display:none;box-shadow:0 4px 14px #0004;z-index:40}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:99px;display:none;z-index:60}
 .rv{opacity:0;transform:translateY(18px);transition:.6s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
@@ -140,7 +142,7 @@ footer .en{color:#a9c4b4}
 <li><a href="#faq">FAQ</a></li>
 </ul>
 </nav>
-<div class="tools"><button class="lang" id="lang" aria-label="Change language">हि/EN</button><button id="burger" aria-label="Menu" aria-expanded="false">☰</button></div>
+<div class="tools"><button class="lang" id="lang" aria-label="Change language. Current: Hindi and English (हि/EN)">हि/EN</button><button id="burger" aria-label="Menu" aria-expanded="false">☰</button></div>
 </div>
 </header>
 
@@ -195,11 +197,11 @@ footer .en{color:#a9c4b4}
 <h2><span class="hi">सीएम कमल योजना पात्रता जांचकर्ता</span> <span class="en" lang="en">CM Kamal Yojana Eligibility Checker</span></h2>
 <div class="sub en">Indicative only, based on reported criteria. Your data stays in your browser and is never sent anywhere.</div>
 <form id="ef" onsubmit="return false">
-<div class="q"><p>1. क्या आप महिला हैं? / Are you a woman?</p><div class="opts"><label><input type="radio" name="f" value="y"><span>हाँ / Yes</span></label><label><input type="radio" name="f" value="n"><span>नहीं / No</span></label></div></div>
-<div class="q"><p>2. क्या आप उत्तर प्रदेश की निवासी हैं? / Resident of Uttar Pradesh?</p><div class="opts"><label><input type="radio" name="up" value="y"><span>हाँ / Yes</span></label><label><input type="radio" name="up" value="n"><span>नहीं / No</span></label></div></div>
-<div class="q"><p>3. 1 जनवरी 2027 को आपकी आयु? / Your age on 1 Jan 2027 (years)</p><input type="number" id="age" min="1" max="120" placeholder="e.g. 32"></div>
-<div class="q"><p>4. क्या आप यूपी की मतदाता सूची में हैं? / Are you on the UP voter list?</p><div class="opts"><label><input type="radio" name="v" value="y"><span>हाँ / Yes</span></label><label><input type="radio" name="v" value="n"><span>नहीं / No</span></label><label><input type="radio" name="v" value="u"><span>पता नहीं / Not sure</span></label></div></div>
-<div class="q"><p>5. क्या आप/पति नियमित सरकारी कर्मचारी या निर्वाचित जनप्रतिनिधि हैं? / Are you (or your husband) a regular government employee or elected representative?</p><div class="opts"><label><input type="radio" name="g" value="y"><span>हाँ / Yes</span></label><label><input type="radio" name="g" value="n"><span>नहीं / No</span></label><label><input type="radio" name="g" value="u"><span>पता नहीं / Not sure</span></label></div></div>
+<div class="q"><fieldset><legend>1. क्या आप महिला हैं? / Are you a woman?</legend><div class="opts"><label><input type="radio" name="f" value="y"><span>हाँ / Yes</span></label><label><input type="radio" name="f" value="n"><span>नहीं / No</span></label></div></fieldset></div>
+<div class="q"><fieldset><legend>2. क्या आप उत्तर प्रदेश की निवासी हैं? / Resident of Uttar Pradesh?</legend><div class="opts"><label><input type="radio" name="up" value="y"><span>हाँ / Yes</span></label><label><input type="radio" name="up" value="n"><span>नहीं / No</span></label></div></fieldset></div>
+<div class="q"><p id="age-q">3. 1 जनवरी 2027 को आपकी आयु? / Your age on 1 Jan 2027 (years)</p><input type="number" id="age" aria-labelledby="age-q" min="1" max="120" placeholder="e.g. 32"></div>
+<div class="q"><fieldset><legend>4. क्या आप यूपी की मतदाता सूची में हैं? / Are you on the UP voter list?</legend><div class="opts"><label><input type="radio" name="v" value="y"><span>हाँ / Yes</span></label><label><input type="radio" name="v" value="n"><span>नहीं / No</span></label><label><input type="radio" name="v" value="u"><span>पता नहीं / Not sure</span></label></div></fieldset></div>
+<div class="q"><fieldset><legend>5. क्या आप/पति नियमित सरकारी कर्मचारी या निर्वाचित जनप्रतिनिधि हैं? / Are you (or your husband) a regular government employee or elected representative?</legend><div class="opts"><label><input type="radio" name="g" value="y"><span>हाँ / Yes</span></label><label><input type="radio" name="g" value="n"><span>नहीं / No</span></label><label><input type="radio" name="g" value="u"><span>पता नहीं / Not sure</span></label></div></fieldset></div>
 <button class="btn g" id="chk">परिणाम देखें / Check Result</button> <button class="btn ol" type="reset" id="rst">Reset</button>
 </form>
 <div class="res" id="res" role="status" aria-live="polite"></div>
@@ -252,9 +254,9 @@ footer .en{color:#a9c4b4}
 <div class="sub en">Illustration only. The scheme loan is announced as interest-free, so the default rate is 0%. Repayment terms are not yet announced.</div>
 <div class="calc">
 <div class="card">
-<div class="field"><label>ऋण राशि / Amount (₹) <input type="number" id="pn" min="10000" max="1000000" step="5000"></label><input type="range" id="pr" min="10000" max="1000000" step="5000" value="1000000"></div>
-<div class="field"><label>ब्याज दर / Rate (% p.a.) <input type="number" id="rn" min="0" max="30" step="0.1"></label><input type="range" id="rr" min="0" max="30" step="0.1" value="0"></div>
-<div class="field"><label>अवधि / Tenure (months) <input type="number" id="tn" min="6" max="120" step="1"></label><input type="range" id="tr" min="6" max="120" step="1" value="60"></div>
+<div class="field"><label for="pn">ऋण राशि / Amount (₹) <input type="number" id="pn" min="10000" max="1000000" step="5000"></label><input type="range" id="pr" aria-label="ऋण राशि स्लाइडर / Loan amount slider" min="10000" max="1000000" step="5000" value="1000000"></div>
+<div class="field"><label for="rn">ब्याज दर / Rate (% p.a.) <input type="number" id="rn" min="0" max="30" step="0.1"></label><input type="range" id="rr" aria-label="ब्याज दर स्लाइडर / Interest rate slider" min="0" max="30" step="0.1" value="0"></div>
+<div class="field"><label for="tn">अवधि / Tenure (months) <input type="number" id="tn" min="6" max="120" step="1"></label><input type="range" id="tr" aria-label="अवधि स्लाइडर / Tenure slider" min="6" max="120" step="1" value="60"></div>
 </div>
 <div class="out" aria-live="polite">
 <div>मासिक EMI / Monthly EMI</div><div class="big" id="emiOut">₹0</div>
@@ -301,8 +303,10 @@ footer .en{color:#a9c4b4}
 var $=function(i){return document.getElementById(i)};
 // language toggle: both -> hi -> en
 var modes=['l-both','l-hi','l-en'],mi=0;
+var lnames=['Hindi and English','Hindi only','English only'];
 $('lang').onclick=function(){document.body.classList.remove(modes[mi]);mi=(mi+1)%3;document.body.classList.add(modes[mi]);
-document.documentElement.lang=mi==2?'en':'hi';};
+document.documentElement.lang=mi==2?'en':'hi';
+$('lang').setAttribute('aria-label','Change language. Current: '+lnames[mi]+' (हि/EN)');};
 // menu
 var burger=$('burger'),menu=$('menu');
 burger.onclick=function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
